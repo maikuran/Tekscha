@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 # -------------------------------
 # 設定
 # -------------------------------
-FONT_URL = "https://githubusercontent.com"
+FONT_URL = "https://raw.githubusercontent.com"
 FONT_FILE = "Yomogi-Regular.ttf"
 OUTPUT_DIR = Path("Pack/texts/ja_JP/font")
 IMG_SIZE = 64      # 1文字のサイズ

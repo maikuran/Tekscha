@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 # -------------------------------
 # 設定
 # -------------------------------
-FONT_URL = "https://github.com"
+FONT_URL = "https://githubusercontent.com"
 FONT_FILE = "Yomogi-Regular.ttf"
 OUTPUT_DIR = Path("Pack/texts/ja_JP/font")
 IMG_SIZE = 64      # 1文字のサイズ
@@ -26,6 +26,8 @@ if not os.path.exists(FONT_FILE):
     print(f"Downloading font from {FONT_URL}...")
     r = requests.get(FONT_URL)
     r.raise_for_status()
+    if "text/html" in r.headers.get("Content-Type", ""):
+        raise ValueError("フォントではなくHTMLページがダウンロードされました。URLを確認してください。")
     with open(FONT_FILE, "wb") as f:
         f.write(r.content)
     print(f"Font saved to {FONT_FILE}")

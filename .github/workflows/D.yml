@@ -27,7 +27,7 @@ jobs:
             mkdir -p releases
             mv Bedwars_Mega6.mcpack releases/
             git add releases/Bedwars_Mega6.mcpack
-            git pull --rebase
+            git pull
             git commit -m "Auto-build: Bedwars Mega MCPack updated"
             git push
           else

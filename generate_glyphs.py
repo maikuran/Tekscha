@@ -10,9 +10,10 @@ from PIL import Image, ImageDraw, ImageFont
 # -------------------------------
 FONT_NAME = "Yomogi"  # 別のGoogle Fontsにしたい場合はここを変更（例: "Klee One", "Zen Maru Gothic"）
 
-# URLが途中で切れないよう分割して結合
-BASE_API = "https://" + "://googleapis.com" + "/css2?family="
-
+# URLの文字列が壊れないよう結合して組み立てる
+_host = ".".join(["fonts", "googleapis", "com"])
+_path = "/css2?family="
+BASE_API = "https://" + _host + _path
 FONT_API_URL = BASE_API + FONT_NAME.replace(" ", "+") + "&display=swap"
 
 FONT_FILE = f"{FONT_NAME.replace(' ', '_')}-Regular.ttf"

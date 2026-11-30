@@ -9,7 +9,11 @@ from PIL import Image, ImageDraw, ImageFont
 # 設定
 # -------------------------------
 FONT_NAME = "Yomogi"  # 別のGoogle Fontsにしたい場合はここを変更（例: "Klee One", "Zen Maru Gothic"）
-FONT_API_URL = f"https://googleapis.com{FONT_NAME.replace(' ', '+')}"
+
+# URLが途中で切れないよう分割して結合
+BASE_API = "https://" + "://googleapis.com" + "/css2?family="
+FONT_API_URL = BASE_API + FONT_NAME.replace(" ", "+") + "&display=swap"
+
 FONT_FILE = f"{FONT_NAME.replace(' ', '_')}-Regular.ttf"
 OUTPUT_DIR = Path("Pack/font")
 CELL_SIZE = 64     # 1マスのサイズ
@@ -50,7 +54,7 @@ if not os.path.exists(FONT_FILE):
     css_res = requests.get(FONT_API_URL, headers={"User-Agent": "Mozilla/5.0"})
     css_res.raise_for_status()
 
-    match = re.search(r"url\((https://fonts\.gstatic\.com/[^)]+\.ttf)\)", css_res.text)
+    match = re.search(r"url\((https://[^)]+\.ttf)\)", css_res.text)
     if not match:
         raise ValueError("Google FontsのCSSからTTFのURLが見つかりませんでした。")
 

@@ -16,17 +16,17 @@ jobs:
 
       - name: Create MCPack archive
         run: |
-          zip -r Bedwars_Mega2.mcpack Pack2/
+          zip -r Bedwars_Mega6.mcpack Pack/
 
       - name: Commit MCPack file
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          if [ -f Bedwars_Mega2.mcpack ]; then
+          if [ -f Bedwars_Mega6.mcpack ]; then
             mkdir -p releases
-            mv Bedwars_Mega2.mcpack releases/
-            git add releases/Bedwars_Mega2.mcpack
+            mv Bedwars_Mega6.mcpack releases/
+            git add releases/Bedwars_Mega6.mcpack
             git pull
             git commit -m "Auto-build: Bedwars Mega MCPack updated"
             git push

@@ -22,11 +22,13 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config pull.rebase true
 
           if [ -f Bedwars_Mega6.mcpack ]; then
             mkdir -p releases
             mv Bedwars_Mega6.mcpack releases/
             git add releases/Bedwars_Mega6.mcpack
+
             git commit -m "Auto-build: Bedwars Mega MCPack updated"
             git pull
             git push

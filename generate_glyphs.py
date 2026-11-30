@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import re
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -7,9 +8,9 @@ from PIL import Image, ImageDraw, ImageFont
 # -------------------------------
 # 設定
 # -------------------------------
-FONT_URL = "https://raw.githubusercontent.com"  # ※元の正しいURLに書き換えてください
+FONT_API_URL = "https://googleapis.com"
 FONT_FILE = "Yomogi-Regular.ttf"
-OUTPUT_DIR = Path("Pack/font")  # 統合版の標準パスは font/glyph_XX.png です
+OUTPUT_DIR = Path("Pack/font")
 CELL_SIZE = 64     # 1マスのサイズ
 FONT_SIZE = 48     # フォントサイズ（はみ出し防止のためマスの75%程度に設定）
 GRID_SIZE = 16     # 1ページの横・縦文字数
@@ -21,16 +22,26 @@ TOTAL_PAGES = 256  # 生成するページ数 (0x00 〜 0xFF)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # -------------------------------
-# フォント取得
+# Google Fonts API から TTF を取得
 # -------------------------------
 if not os.path.exists(FONT_FILE):
-    print(f"Downloading font from {FONT_URL}...")
-    r = requests.get(FONT_URL)
-    r.raise_for_status()
-    if "text/html" in r.headers.get("Content-Type", ""):
-        raise ValueError("フォントではなくHTMLページがダウンロードされました。URLを確認してください。")
+    print(f"Fetching CSS from {FONT_API_URL}...")
+    # User-Agentを指定しない（または古いブラウザにする）ことでTTFのURLを取得する
+    css_res = requests.get(FONT_API_URL, headers={"User-Agent": "Mozilla/5.0"})
+    css_res.raise_for_status()
+
+    # CSS内から .ttf のURLを抽出
+    match = re.search(r"url\((https://fonts\.gstatic\.com/[^)]+\.ttf)\)", css_res.text)
+    if not match:
+        raise ValueError("Google FontsのCSSからTTFのURLが見つかりませんでした。")
+
+    ttf_url = match.group(1)
+    print(f"Downloading font from {ttf_url}...")
+    font_res = requests.get(ttf_url)
+    font_res.raise_for_status()
+
     with open(FONT_FILE, "wb") as f:
-        f.write(r.content)
+        f.write(font_res.content)
     print(f"Font saved to {FONT_FILE}")
 else:
     print(f"Font {FONT_FILE} already exists.")
@@ -43,7 +54,6 @@ font = ImageFont.truetype(FONT_FILE, FONT_SIZE, layout_engine=ImageFont.Layout.B
 # フォント全体の上下メトリクスを取得してベースライン位置を固定する
 ascent, descent = font.getmetrics()
 total_height = ascent + descent
-# マス内で上下中央付近に収まるベースラインのY座標を計算
 baseline_y = (CELL_SIZE - total_height) // 2 + ascent
 
 # -------------------------------

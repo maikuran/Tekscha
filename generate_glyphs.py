@@ -12,6 +12,7 @@ FONT_NAME = "Yomogi"  # 別のGoogle Fontsにしたい場合はここを変更�
 
 # URLが途中で切れないよう分割して結合
 BASE_API = "https://" + "://googleapis.com" + "/css2?family="
+
 FONT_API_URL = BASE_API + FONT_NAME.replace(" ", "+") + "&display=swap"
 
 FONT_FILE = f"{FONT_NAME.replace(' ', '_')}-Regular.ttf"
